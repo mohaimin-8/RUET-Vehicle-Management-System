@@ -1,0 +1,5204 @@
+{
+  "info": {
+    "_postman_id": "fc98efaa-61c2-44a7-a6f4-310b94070ab2",
+    "name": "RUET Vehicle Management",
+    "description": "Complete collection with every single endpoint organized by category",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29545127",
+    "_collection_link": "https://go.postman.co/collection/29545127-fc98efaa-61c2-44a7-a6f4-310b94070ab2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Authentication & Users",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone_number",
+                  "value": "01712345678",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Pass123",
+                  "type": "text"
+                },
+                {
+                  "key": "role",
+                  "value": "USER",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_or_email\": \"john@ruet.ac.bd\",\n  \"password\": \"Pass123\",\n  \"user_type\" : \"user\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Guest Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/guest-login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "guest-login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Mobile OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"01712345678\",\n  \"user_type\" : \"user\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/send-mobile-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "send-mobile-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Mobile OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"01712345678\",\n  \"otp\": \"123456\",\n  \"user_type\" : \"user\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/verify-mobile-otp",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "verify-mobile-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user_type\" : \"user\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/profile/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "profile",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "user_type",
+                  "value": "user",
+                  "description": "//mandatory",
+                  "type": "text",
+                  "uuid": "58d7a1a9-3449-4f52-a747-2f203abc415f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/profile/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "profile",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/users/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Vehicles",
+      "item": [
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "registration_number",
+                  "value": "DHAKA-GA-11-2222",
+                  "type": "text"
+                },
+                {
+                  "key": "license_number",
+                  "value": "LIC001",
+                  "type": "text"
+                },
+                {
+                  "key": "chassis_number",
+                  "value": "CH123",
+                  "type": "text"
+                },
+                {
+                  "key": "engine_number",
+                  "value": "EN123",
+                  "type": "text"
+                },
+                {
+                  "key": "vehicle_type",
+                  "value": "BUS",
+                  "type": "text"
+                },
+                {
+                  "key": "model",
+                  "value": "Toyota",
+                  "type": "text"
+                },
+                {
+                  "key": "year",
+                  "value": "2020",
+                  "type": "text"
+                },
+                {
+                  "key": "seating_capacity",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "AVAILABLE",
+                  "type": "text"
+                },
+                {
+                  "key": "current_latitude",
+                  "value": "24.36",
+                  "type": "text"
+                },
+                {
+                  "key": "current_longitude",
+                  "value": "88.62",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "manufacturer",
+                  "value": "Toyota",
+                  "type": "text",
+                  "uuid": "c64e6ae4-cb69-4d18-b305-f6ce404abb39"
+                },
+                {
+                  "key": "capacity",
+                  "value": "50",
+                  "type": "text",
+                  "uuid": "3acd4985-5ff2-4206-899f-c9b5b257aa28"
+                },
+                {
+                  "key": "color",
+                  "value": "Maroon",
+                  "type": "text",
+                  "uuid": "497a4cda-c353-485f-afcd-7c752c68b6d8"
+                },
+                {
+                  "key": "fuel_tank_capacity",
+                  "value": "200 ",
+                  "type": "text",
+                  "uuid": "22d106b3-da06-4fc0-94b8-afdc493d35c8"
+                },
+                {
+                  "key": "unique_device_id",
+                  "value": "12341234",
+                  "type": "text",
+                  "uuid": "a3606a00-85bf-49ce-8cd9-478df7815cec"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{{vehicle_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicle Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{{vehicle_id}}",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "model",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{{vehicle_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"idle\" //  ACTIVE = \"active\",\n//   IDLE = \"idle\",\n//   MAINTENANCE = \"maintenance\",\n//   OUT_OF_SERVICE = \"out_of_service\",\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{{vehicle_id}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Vehicle",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicles",
+                "{{vehicle_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Drivers",
+      "item": [
+        {
+          "name": "Create Driver",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "employee_id",
+                  "value": "EMP001",
+                  "type": "text"
+                },
+                {
+                  "key": "full_name",
+                  "value": "Abdul Karim",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01812345678",
+                  "type": "text"
+                },
+                {
+                  "key": "license_number",
+                  "value": "DRV123",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "AVAILABLE",
+                  "type": "text"
+                },
+                {
+                  "key": "current_latitude",
+                  "value": "24.36",
+                  "type": "text"
+                },
+                {
+                  "key": "current_longitude",
+                  "value": "88.62",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "email",
+                  "value": "anikweb153@gmail.com",
+                  "type": "text",
+                  "uuid": "d5561267-d71f-459b-a793-1a0dafd6f404"
+                },
+                {
+                  "key": "license_expiry_date",
+                  "value": "2028-12-31",
+                  "type": "text",
+                  "uuid": "3da0e3af-4ccd-4f1b-9b6c-1009bd27644e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/drivers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Drivers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Driver",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                "{{driver_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Driver Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                "{{driver_id}}",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Driver",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null,
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                "{{driver_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Location",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 24.37,\n  \"longitude\": 88.63\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}/location",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                "{{driver_id}}",
+                "location"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Driver",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "drivers",
+                "{{driver_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Routes",
+      "item": [
+        {
+          "name": "Create Route",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"RUET to City\",\n  \"start_location\": \"RUET\",\n  \"end_location\": \"City\",\n  \"waypoints\": [\n    {\n      \"name\": \"Gate1\",\n      \"latitude\": 24.36,\n      \"longitude\": 88.62\n    }\n  ],\n  \"total_distance\": 15.5,\n  \"estimated_duration_minutes\": 30,\n  \"progress_percentage\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                "{{route_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Route",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_distance\": 16.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                "{{route_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Route",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "routes",
+                "{{route_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Vehicle Tracking",
+      "item": [
+        {
+          "name": "Create Tracking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_id\": 1,\n  \"unique_device_id\" : \"test1234\",\n  \"latitude\": 24.36,\n  \"longitude\": 88.62,\n  \"speed\": 45.5,\n  \"driver_name\": \"Karim\",\n  \"estimated_time_arrival_minutes\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/vehicle-tracking",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-tracking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicle-tracking/{{vehicle_id}}/history",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-tracking",
+                "{{vehicle_id}}",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/vehicle-tracking/{{vehicle_id}}/latest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vehicle-tracking",
+                "{{vehicle_id}}",
+                "latest"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Requisitions",
+      "item": [
+        {
+          "name": "Create Requisition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"academic_person_id\": 1,\n  \"requester_name\": \"Md. Abdullah Al Mamun\",\n  \"requester_phone\": \"01712345678\",\n  \"requester_email\": \"mamun@ruet.ac.bd\",\n  \"purpose\": \"PERSONAL\",\n  \"department_id\": 1,\n  \"department_head_name\": \"Dr. Md. Shahidul Islam\",\n  \"reason\": \"Attending inter-university seminar\",\n  \"destination\": \"BUET, Dhaka\",\n  \"passengers\": 8,\n  \"start_datetime\": \"2026-02-10T08:00:00\",\n  \"end_datetime\": \"2026-02-10T20:00:00\",\n  \"start_date\": \"2026-02-10\",\n  \"end_date\": \"2026-02-10\",\n  \"vehicle_return_date\": \"2026-02-11\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/requisitions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/requisitions/pending",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Requisitions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/requisitions/user/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "user",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approver_name\": \"Md. Mamun Sir\",\n  \"approval_level\": \"department_head\",\n  \"approver_id\": 1,\n  \"approval_note\": \"Approved\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}/approve",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}",
+                "approve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Resources",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_id\": 1,\n  \"driver_id\": 1,\n  \"route_id\": 1,\n  \"admin_note\": \"Assigned\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}/assign",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}",
+                "assign"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Start Ride",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start_odometer\": 12500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}",
+                "start"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Complete Ride",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"end_odometer\": 12650,\n  \"actual_cost\": 5500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}/complete",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}",
+                "complete"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/requisitions/{{requisition_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "requisitions",
+                "{{requisition_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Calculate Price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_type\": \"BUS\",\n  \"distance\": 150,\n  \"duration_hours\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pricing/calculate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing",
+                "calculate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Content - Splash Screen",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Welcome",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "RUET Vehicle",
+                  "type": "text"
+                },
+                {
+                  "key": "display_duration",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/splash-screen",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "splash-screen"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/splash-screen",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "splash-screen"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/splash-screen/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "splash-screen",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/splash-screen/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "splash-screen",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/splash-screen/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "splash-screen",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Content - Banner",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Sports Week",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Annual sports",
+                  "type": "text"
+                },
+                {
+                  "key": "link_url",
+                  "value": "https://ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "display_order",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/banners",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "banners"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/banners",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "banners"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/banners/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "banners",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/banners/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "banners",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/banners/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "banners",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "9. Content - Breaking News",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\" : \"Breaking News\",\n  \"content\" : \"NEWS CONTENT\",\n  \"text\": \"New service available\",\n  \"priority\": 1,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/breaking-news",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "breaking-news"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/breaking-news",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "breaking-news"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/breaking-news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "breaking-news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Updated news\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/breaking-news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "breaking-news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/breaking-news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "breaking-news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "10. Content - News",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "New Bus",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Launched",
+                  "type": "text"
+                },
+                {
+                  "key": "author",
+                  "value": "Admin",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Transport",
+                  "type": "text"
+                },
+                {
+                  "key": "is_published",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "description",
+                  "value": "new description",
+                  "type": "text",
+                  "uuid": "313468dd-a802-45be-992a-ee5b1eb41871"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-02-12",
+                  "type": "text",
+                  "uuid": "ddf34b62-fae4-4ced-9a5e-8ed30acac370"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/news",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "news"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "news"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "news",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "11. Content - Notice",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Guidelines",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Book 3 days advance",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "GENERAL",
+                  "type": "text"
+                },
+                {
+                  "key": "expiry_date",
+                  "value": "2026-02-12",
+                  "type": "text"
+                },
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "notice_date",
+                  "value": "2026-02-12",
+                  "type": "text",
+                  "uuid": "342b5caa-d4df-49c4-bf24-f93ca9c3bf1c"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/notices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notices",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "value": null,
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/notices/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notices",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notices/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notices",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "12. Content - Instruction",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"How to Book\",\n  \"content\": \"Step 1: Login\",\n  \"category\": \"BOOKING\",\n  \"display_order\": 1,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/instructions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/instructions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/instructions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instructions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/instructions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instructions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/instructions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "instructions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "13. Academic - Department",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CSE\",\n  \"code\": \"CSE\",\n  \"head_name\": \"Dr. Rahman\",\n  \"contact_email\": \"cse@ruet.ac.bd\",\n  \"contact_phone\": \"0721-750105\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/departments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/departments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/departments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "departments",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"head_name\": \"Dr. Ali\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/departments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "departments",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/departments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "departments",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "14. Academic - Student",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "student_id",
+                  "value": "1803001",
+                  "type": "text"
+                },
+                {
+                  "key": "full_name",
+                  "value": "Rahim",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "rahim@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01712345678",
+                  "type": "text"
+                },
+                {
+                  "key": "department_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "session",
+                  "value": "2018-19",
+                  "type": "text"
+                },
+                {
+                  "key": "year",
+                  "value": "4",
+                  "type": "text"
+                },
+                {
+                  "key": "semester",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/students/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "students",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "year",
+                  "value": "4",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/students/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "students",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/students/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "students",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "15. Academic - Faculty",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "employee_id",
+                  "value": "FAC001",
+                  "type": "text"
+                },
+                {
+                  "key": "full_name",
+                  "value": "Dr. Kamal",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "kamal@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01812345678",
+                  "type": "text"
+                },
+                {
+                  "key": "department_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "Professor",
+                  "type": "text"
+                },
+                {
+                  "key": "specialization",
+                  "value": "AI",
+                  "type": "text"
+                },
+                {
+                  "key": "office_room",
+                  "value": "CSE-301",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/faculty",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faculty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/faculty",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faculty"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/faculty/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faculty",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "office_room",
+                  "value": "CSE-302",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/faculty/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faculty",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/faculty/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faculty",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "16. Academic - Officer",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "employee_id",
+                  "value": "OFF001",
+                  "type": "text"
+                },
+                {
+                  "key": "full_name",
+                  "value": "Rahman",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "rahman@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01912345678",
+                  "type": "text"
+                },
+                {
+                  "key": "department_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "Asst Registrar",
+                  "type": "text"
+                },
+                {
+                  "key": "office_location",
+                  "value": "Admin 201",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/officers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "officers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/officers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "officers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/officers/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "officers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "designation",
+                  "value": "Deputy",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/officers/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "officers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/officers/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "officers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "17. Academic - Staff",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "employee_id",
+                  "value": "STF001",
+                  "type": "text"
+                },
+                {
+                  "key": "full_name",
+                  "value": "Kabir",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "kabir@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01612345678",
+                  "type": "text"
+                },
+                {
+                  "key": "department_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "Lab Tech",
+                  "type": "text"
+                },
+                {
+                  "key": "work_area",
+                  "value": "Computer Lab",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "work_area",
+                  "value": "Network Lab",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/staff/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "staff",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "18. Academic - Academic Person",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Dr. Jamal",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "jamal@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "01512345678",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Pass123",
+                  "type": "text"
+                },
+                {
+                  "key": "role",
+                  "value": "TEACHER",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "Assoc Prof",
+                  "type": "text"
+                },
+                {
+                  "key": "department",
+                  "value": "EEE",
+                  "type": "text"
+                },
+                {
+                  "key": "latitude",
+                  "value": "24.36",
+                  "type": "text"
+                },
+                {
+                  "key": "longitude",
+                  "value": "88.62",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/academic-persons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "academic-persons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academic-persons",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "academic-persons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academic-persons/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "academic-persons",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "designation",
+                  "value": "Professor",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/academic-persons/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "academic-persons",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academic-persons/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "academic-persons",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "19. Information - Overview",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "About RUET",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Leading university",
+                  "type": "text"
+                },
+                {
+                  "key": "display_order",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/overview",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "overview"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/overview",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "overview"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/overview/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "overview",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/overview/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "overview",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/overview/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "overview",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "20. Information - History",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Foundation",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Est 1964",
+                  "type": "text"
+                },
+                {
+                  "key": "year",
+                  "value": "1964",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/history",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "history"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/history",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "history"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/history/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "history",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/history/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "history",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/history/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "history",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "21. Information - Campus Details",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Main Campus",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Located in Kazla",
+                  "type": "text"
+                },
+                {
+                  "key": "location",
+                  "value": "Kazla",
+                  "type": "text"
+                },
+                {
+                  "key": "area_sqft",
+                  "value": "200000",
+                  "type": "text"
+                },
+                {
+                  "key": "facilities",
+                  "value": "{\"library\": true}",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/campus-details",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "campus-details"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campus-details",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "campus-details"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campus-details/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "campus-details",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "area_sqft",
+                  "value": "250000",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/campus-details/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "campus-details",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/campus-details/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "campus-details",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "22. Information - Mission Vision",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "type",
+                  "value": "MISSION",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Our Mission",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Quality education",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/mission-vision",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mission-vision"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mission-vision",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mission-vision"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mission-vision/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mission-vision",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/mission-vision/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mission-vision",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mission-vision/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mission-vision",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "23. Information - DSW",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Dr. Mannan",
+                  "type": "text"
+                },
+                {
+                  "key": "designation",
+                  "value": "DSW",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "dsw@ruet.ac.bd",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "0721-750101",
+                  "type": "text"
+                },
+                {
+                  "key": "message",
+                  "value": "Welcome",
+                  "type": "text"
+                },
+                {
+                  "key": "office_location",
+                  "value": "SW Building",
+                  "type": "text"
+                },
+                {
+                  "key": "office_hours",
+                  "value": "9-5",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/dsw",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dsw"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dsw",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dsw"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dsw/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dsw",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "phone",
+                  "value": "0721-750102",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/dsw/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dsw",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dsw/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dsw",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "24. Information - Complaint",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karim\",\n  \"phone\": \"01712345678\",\n  \"email\": \"karim@example.com\",\n  \"text\": \"Late by 30 min\",\n  \"status\": \"PENDING\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/complaints",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complaints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complaints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complaints",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"admin_response\": \"Addressed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/complaints/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complaints",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/complaints/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "complaints",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "25. Maintenance - Records",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicle_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "maintenance_type",
+                  "value": "routine",
+                  "type": "text"
+                },
+                {
+                  "key": "entry_date",
+                  "value": "2026-01-15",
+                  "type": "text"
+                },
+                {
+                  "key": "next_entry_date",
+                  "value": "2026-04-15",
+                  "type": "text"
+                },
+                {
+                  "key": "cost",
+                  "value": "5000",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Oil change",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "previous_entry_date",
+                  "value": "2025-12-12",
+                  "type": "text",
+                  "uuid": "ad673a8c-1e80-4682-bcd7-cb9f606508f3"
+                },
+                {
+                  "key": "service_provider",
+                  "value": "Meghna fuel",
+                  "type": "text",
+                  "uuid": "354e73e5-d911-4023-9e31-d72be52dc876"
+                },
+                {
+                  "key": "invoice_number",
+                  "value": "12341234",
+                  "type": "text",
+                  "uuid": "5767b04f-e798-4125-961c-70cf3f79d317"
+                },
+                {
+                  "key": "odometer_reading",
+                  "value": "250000",
+                  "type": "text",
+                  "uuid": "8c045170-f450-4837-911b-d93eeaa0424c"
+                },
+                {
+                  "key": "notes",
+                  "value": "regular checkup",
+                  "type": "text",
+                  "uuid": "926cccae-8f3c-4655-8212-fe391b03c5c6"
+                },
+                {
+                  "key": "title",
+                  "value": "maintenance",
+                  "type": "text",
+                  "uuid": "3455915e-8b21-4654-85b0-49db7e96f518"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/maintenance",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cost",
+                  "value": "5500",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/maintenance/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "26. Maintenance - Tax Token",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicle_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "token_number",
+                  "value": "TAX-2026-001",
+                  "type": "text"
+                },
+                {
+                  "key": "issue_date",
+                  "value": "2026-01-01",
+                  "type": "text"
+                },
+                {
+                  "key": "expiry_date",
+                  "value": "2026-12-31",
+                  "type": "text"
+                },
+                {
+                  "key": "amount_paid",
+                  "value": "15000",
+                  "type": "text"
+                },
+                {
+                  "key": "authority",
+                  "value": "City Corp",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/tax-tokens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax-tokens"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tax-tokens",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax-tokens"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tax-tokens/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax-tokens",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "amount_paid",
+                  "value": "16000",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/tax-tokens/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax-tokens",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tax-tokens/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tax-tokens",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "27. Maintenance - Fitness",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicle_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "certificate_number",
+                  "value": "FIT-2026-001",
+                  "type": "text"
+                },
+                {
+                  "key": "issue_date",
+                  "value": "2026-01-10",
+                  "type": "text"
+                },
+                {
+                  "key": "expiry_date",
+                  "value": "2027-01-10",
+                  "type": "text"
+                },
+                {
+                  "key": "inspection_center",
+                  "value": "BRTA Rajshahi",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "PASSED",
+                  "type": "text"
+                },
+                {
+                  "key": "certificate_image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/fitness-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fitness-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fitness-records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fitness-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fitness-records/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fitness-records",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "status",
+                  "value": "PASSED",
+                  "type": "text"
+                },
+                {
+                  "key": "certificate_image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/fitness-records/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fitness-records",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fitness-records/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fitness-records",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "28. Maintenance - Fuel Type",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Diesel\",\n  \"unit\": \"Liter\",\n  \"current_price_per_unit\": 110.5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/fuel-types",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-types",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-types/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_price_per_unit\": 115.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/fuel-types/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-types/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-types",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "29. Maintenance - Fuel Entry",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicle_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "fuel_type_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "liters",
+                  "value": "50",
+                  "type": "text"
+                },
+                {
+                  "key": "cost_per_liter",
+                  "value": "110.50",
+                  "type": "text"
+                },
+                {
+                  "key": "total_cost",
+                  "value": "5525",
+                  "type": "text"
+                },
+                {
+                  "key": "odometer_reading",
+                  "value": "12500",
+                  "type": "text"
+                },
+                {
+                  "key": "filled_by",
+                  "value": "Station A",
+                  "type": "text"
+                },
+                {
+                  "key": "bill_image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                },
+                {
+                  "key": "price_per_liter",
+                  "value": "270",
+                  "type": "text",
+                  "uuid": "bc2ec904-b9d7-41d9-9a10-f71c7871e2c3"
+                },
+                {
+                  "key": "total_bill",
+                  "value": "10000",
+                  "type": "text",
+                  "uuid": "8b3aa893-af09-4625-86bf-d32a84ae99ae"
+                },
+                {
+                  "key": "fill_date",
+                  "value": "2026-02-12",
+                  "type": "text",
+                  "uuid": "642354c0-c277-4a9e-b7b8-e110d4e9008a"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/fuel-entries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-entries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-entries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-entries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-entries/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-entries",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-entries/vehicle/{{vehicle_id}}/statistics",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-entries",
+                "vehicle",
+                "{{vehicle_id}}",
+                "statistics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fuel-entries/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fuel-entries",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "30. Maintenance - Tire Change",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicle_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "tire_position",
+                  "value": "FRONT_LEFT",
+                  "type": "text"
+                },
+                {
+                  "key": "tire_brand",
+                  "value": "Bridgestone",
+                  "type": "text"
+                },
+                {
+                  "key": "tire_model",
+                  "value": "Turanza",
+                  "type": "text"
+                },
+                {
+                  "key": "tire_size",
+                  "value": "205/55R16",
+                  "type": "text"
+                },
+                {
+                  "key": "change_date",
+                  "value": "2026-01-20",
+                  "type": "text"
+                },
+                {
+                  "key": "odometer_reading",
+                  "value": "12300",
+                  "type": "text"
+                },
+                {
+                  "key": "cost",
+                  "value": "8000",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "src": "postman-cloud:///1f06d29a-7e4e-4cd0-81d9-6aaa8ad7d387"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/tire-changes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tire-changes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tire-changes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tire-changes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tire-changes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tire-changes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cost",
+                  "value": "8500",
+                  "type": "text"
+                },
+                {
+                  "key": "receipt_image",
+                  "type": "file",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/tire-changes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tire-changes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tire-changes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tire-changes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "31. Maintenance - Alerts",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicle_id\": 1,\n  \"alert_title\" : \"alert\",\n  \"alert_message\" : \"reminder!!\",\n  \"alert_type\": \"TAX_TOKEN_EXPIRY\",\n  \"first_alert_datetime\": \"2026-11-01T09:00:00\",\n  \"second_alert_datetime\": \"2026-12-01T09:00:00\",\n  \"third_alert_datetime\": \"2026-12-15T09:00:00\",\n  \"priority\": \"HIGH\",\n  \"message\": \"Tax token expiring\",\n  \"status\": \"PENDING\"\n\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Upcoming",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts/upcoming",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts",
+                "upcoming"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"NOTIFIED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/maintenance-alerts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "maintenance-alerts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "32. Pricing - Pricing",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Standard Car Pricing\",\n  \"pricing_type\": \"hourly\", \n  \"vehicle_id\": 1, \n  \"vehicle_type\": \"car\", \n  \"base_price\": 500.00,\n  \"price_per_km\": 10.50,\n  \"price_per_hour\": 20.00,\n  \"price_per_day\": 150.00,\n  \"minimum_hours\": 2,\n  \"minimum_days\": 1,\n  \"driver_allowance\": 50.00,\n  \"fuel_cost_per_km\": 3.00,\n  \"discount_percentage\": 10.00\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/pricing",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pricing",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"base_price\": 1200\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "33. Pricing - Weekday",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"day_of_week\": \"monday\", \n  \"vehicle_type\": \"car\", \n  \"base_price\": 500.00,\n  \"price_per_km\": 10.00,\n  \"price_per_hour\": 20.00,\n  \"surge_multiplier\": 1.5,\n  \"description\": \"Standard pricing for Monday\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/weekday-pricing",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weekday-pricing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weekday-pricing",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weekday-pricing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weekday-pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weekday-pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"surge_multiplier\": 1.8\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/weekday-pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weekday-pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weekday-pricing/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "weekday-pricing",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "34. Pricing - Payment",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requisition_id\": 6,\n  \"amount\": 500.00,\n  \"payment_method\": \"cash\",\n  \"transaction_id\": \"TX123456789\",\n  \"payment_reference\": \"REF987654321\",\n  \"notes\": \"Payment for requisition #1\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_status\": \"COMPLETED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/4/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "4",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/payments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payments",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "35. Pricing - Transaction",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_id\": 4,\n  \"transaction_type\": \"credit\",\n  \"amount\": 500.00,\n  \"transaction_reference\": \"TXN987654321\",\n  \"description\": \"Payment for requisition #1\",\n  \"gateway_response\": \"Success\"\n}\n"
+            },
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transactions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transactions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5012/api"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "vehicle_id",
+      "value": "1"
+    },
+    {
+      "key": "driver_id",
+      "value": "1"
+    },
+    {
+      "key": "route_id",
+      "value": "1"
+    },
+    {
+      "key": "requisition_id",
+      "value": "1"
+    }
+  ]
+}
